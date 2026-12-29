@@ -9,8 +9,10 @@ import (
 	consistent_hashing "consistent_hashing/algorithms"
 )
 
-// 生成测试键
-func generateTestKeys(count int) []string {
+// 基准循环按下标取模复用键，避免 b.N 增大时准备阶段耗尽内存。
+// 与分布测试使用相同规模的键集。
+func generateTestKeys(iterations int) []string {
+	count := min(iterations, 100_000)
 	keys := make([]string, count)
 	for i := 0; i < count; i++ {
 		keys[i] = fmt.Sprintf("key_%d", i)
